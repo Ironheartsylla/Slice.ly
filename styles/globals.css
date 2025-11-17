@@ -3,13 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  /* Animation timings */
+  --duration-float: 6s;
+  --duration-float-slow: 8s;
+  --duration-float-delayed: 7s;
+  --duration-float-side: 5s;
+  --duration-slice-fly: 1s;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,27 +19,22 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-@keyframes slice-move {
-  0% {
-    transform: translate(-100px, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(100vw, 50vh) rotate(360deg);
-  }
-  100% {
-    transform: translate(-100px, 0) rotate(720deg);
-  }
-}
-
-.animate-slice-move {
-  animation-name: slice-move;
-}
-
+/* Floating animations */
 @keyframes float {
   0% { transform: translateY(0px); }
   50% { transform: translateY(20px); }
@@ -59,15 +54,18 @@ body {
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: float var(--duration-float) ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-float-slow {
-  animation: float-slow 8s ease-in-out infinite;
+  animation: float-slow var(--duration-float-slow) ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-float-delayed {
-  animation: float-delayed 7s ease-in-out infinite;
+  animation: float-delayed var(--duration-float-delayed) ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes float-left {
@@ -89,13 +87,18 @@ body {
 }
 
 .animate-float-left {
-  animation: float-left 5s ease-in-out infinite;
+  animation: float-left var(--duration-float-side) ease-in-out infinite;
+  will-change: transform;
 }
+
 .animate-float-right {
-  animation: float-right 5s ease-in-out infinite;
+  animation: float-right var(--duration-float-side) ease-in-out infinite;
+  will-change: transform;
 }
+
 .animate-float-diagonal {
-  animation: float-diagonal 6s ease-in-out infinite;
+  animation: float-diagonal var(--duration-float-side) ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes slice-zoom-fly {
@@ -105,5 +108,6 @@ body {
 }
 
 .animate-slice-zoom-fly {
-  animation: slice-zoom-fly 1s ease forwards;
+  animation: slice-zoom-fly var(--duration-slice-fly) ease forwards;
+  will-change: transform, opacity;
 }
